@@ -1,10 +1,4 @@
-"""Concrete implementation of the Factwise team project planner APIs.
-
-The public API deliberately accepts and returns JSON strings, as required by
-the supplied base classes.  A small JSON document is used for local
-persistence; writes are atomic so a process interruption cannot leave a
-partially-written database file.
-"""
+# Implementation of the Factwise team project planner APIs.
 
 from __future__ import annotations
 
