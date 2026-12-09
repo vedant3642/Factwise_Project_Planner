@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Factwise Planner</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
+    body { margin: 0; background: #111827; color: #e5e7eb; }
+    main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 60px; }
+    h1 { margin-bottom: 6px; } .muted { color: #9ca3af; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 24px; }
+    section { background: #1f2937; border: 1px solid #374151; border-radius: 14px; padding: 18px; }
+    input, select, button { box-sizing: border-box; width: 100%; margin-top: 8px; padding: 10px; border-radius: 8px; border: 1px solid #4b5563; background: #111827; color: #f9fafb; }
+    button { cursor: pointer; background: #2563eb; border: 0; font-weight: 700; } button:hover { background: #1d4ed8; }
+    pre { white-space: pre-wrap; background: #030712; padding: 14px; border-radius: 8px; min-height: 80px; }
+    .records { display: grid; gap: 8px; margin-top: 12px; }
+    .record { background: #111827; border: 1px solid #374151; border-radius: 8px; padding: 10px; overflow-wrap: anywhere; }
+    .record strong { color: #93c5fd; }
+    .wide { grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Factwise Project Planner</h1>
+  <div class="muted">Manage users, teams, boards, and tasks with local JSON persistence.</div>
+  <div class="grid">
+    <section><h2>Create user</h2><form data-endpoint="/api/users/create"><input name="name" placeholder="Username" required><input name="display_name" placeholder="Display name" required><button>Create user</button></form></section>
+    <section><h2>Create team</h2><form data-endpoint="/api/teams/create"><input name="name" placeholder="Team name" required><input name="description" placeholder="Description" required><input name="admin" placeholder="Admin user ID" required><button>Create team</button></form></section>
+    <section><h2>Create board</h2><form data-endpoint="/api/boards/create"><input name="name" placeholder="Board name" required><input name="description" placeholder="Description" required><input name="team_id" placeholder="Team ID" required><button>Create board</button></form></section>
+    <section><h2>Create task</h2><form data-endpoint="/api/tasks/create"><input name="title" placeholder="Task title" required><input name="description" placeholder="Description" required><input name="board_id" placeholder="Board ID" required><input name="user_id" placeholder="Assignee user ID" required><button>Create task</button></form></section>
+    <section class="wide"><h2>IDs &amp; records</h2><div class="muted">Use these IDs in the forms above. Click refresh after creating a record.</div><div class="grid">
+      <div><h3>Users</h3><button onclick="loadRecords('/api/users/details', 'users')">Refresh user IDs</button><div id="users" class="records"></div></div>
+      <div><h3>Teams</h3><button onclick="loadRecords('/api/teams/details', 'teams')">Refresh team IDs</button><div id="teams" class="records"></div></div>
+      <div><h3>Boards</h3><button onclick="loadRecords('/api/boards/details', 'boards')">Refresh board IDs</button><div id="boards" class="records"></div></div>
+    </div></section>
+    <section class="wide"><h2>API result</h2><pre id="result">Results appear here.</pre></section>
+  </div>
+</main>
+<script>
+  async function load(url) { const response = await fetch(url); document.querySelector('#result').textContent = JSON.stringify(await response.json(), null, 2); }
+  async function loadRecords(url, target) {
+    const response = await fetch(url); const data = await response.json(); const element = document.querySelector('#' + target);
+    element.innerHTML = response.ok && data.length ? data.map(item => `<div class="record"><strong>${item.name || item.title}</strong><br><small>ID: ${item.id}</small>${item.team_id ? `<br><small>Team ID: ${item.team_id}</small>` : ''}${item.board_id ? `<br><small>Board ID: ${item.board_id}</small>` : ''}</div>`).join('') : `<div class="record">${data.error || 'No records yet.'}</div>`;
+  }
+  document.querySelectorAll('form').forEach(form => form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const body = Object.fromEntries(new FormData(form));
+    const response = await fetch(form.dataset.endpoint, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
+    document.querySelector('#result').textContent = JSON.stringify(await response.json(), null, 2);
+    if (response.ok) form.reset();
+  }));
+</script>
+</body>
+</html>

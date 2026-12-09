@@ -1,0 +1,46 @@
+{
+  "users": [
+    {
+      "id": "663c27d3-2e41-49d8-beb6-d087269fa088",
+      "name": "vedvk",
+      "display_name": "Vedant Kadam",
+      "creation_time": "2026-12-09T11:45:18+00:00"
+    },
+    {
+      "id": "cb3a3104-95b7-4fdb-a90e-d8feb688518e",
+      "name": "n8n",
+      "display_name": "Vedant Kadam",
+      "creation_time": "2026-12-09T11:45:33+00:00"
+    },
+    {
+      "id": "bd8b95cf-7e3a-44c6-9c82-a96c02211ee3",
+      "name": "vedvk3647",
+      "display_name": "Vedant Kadam",
+      "creation_time": "2026-12-09T11:48:32+00:00"
+    }
+  ],
+  "teams": [
+    {
+      "id": "66bf0bee-8b20-4b70-841c-d1bf33a03c37",
+      "name": "DEVS",
+      "description": "developers and coders",
+      "creation_time": "2026-12-09T11:55:25+00:00",
+      "admin": "663c27d3-2e41-49d8-beb6-d087269fa088",
+      "users": [
+        "663c27d3-2e41-49d8-beb6-d087269fa088"
+      ]
+    }
+  ],
+  "boards": [
+    {
+      "id": "60db84a2-9986-453e-b4fd-90fc667301b5",
+      "name": "UI fix",
+      "description": "fix the ui issue in foooter",
+      "team_id": "66bf0bee-8b20-4b70-841c-d1bf33a03c37",
+      "creation_time": "2026-12-09T11:56:17+00:00",
+      "status": "OPEN",
+      "end_time": null
+    }
+  ],
+  "tasks": []
+}
